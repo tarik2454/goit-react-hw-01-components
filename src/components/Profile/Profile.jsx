@@ -1,5 +1,13 @@
 import PropTypes from 'prop-types';
-import style from './Profile.module.scss';
+import {
+  ProfileCard,
+  Description,
+  Avatar,
+  Name,
+  Stats,
+  StatsItem,
+  Quantity,
+} from './Profile.styled';
 
 export const Profile = props => {
   const { username, tag, location, avatar, stats } = props;
@@ -7,29 +15,30 @@ export const Profile = props => {
   return (
     <section className="section">
       <div className="container">
-        <div className={style.profile}>
-          <div className={style.description}>
-            <img className={style.avatar} src={avatar} alt="User avatar" />
-            <p className={style.name}>{username}</p>
-            <p className={style.tag}>@{tag}</p>
-            <p className={style.location}>{location}</p>
-          </div>
+        <ProfileCard>
+          <Description>
+            <Avatar src={avatar} alt="User avatar" />
+            <Name>{username}</Name>
+            <p className={tag}>@{tag}</p>
+            <p className={location}>{location}</p>
+          </Description>
 
-          <ul className={style.stats}>
-            <li className={style.statsItem}>
-              <span className={style.label}>Followers</span>
-              <span className={style.quantity}>{stats.followers}</span>
-            </li>
-            <li className={style.statsItem}>
-              <span className={style.label}>Views</span>
-              <span className={style.quantity}>{stats.views}</span>
-            </li>
-            <li className={style.statsItem}>
-              <span className={style.label}>Likes</span>
-              <span className={style.quantity}>{stats.likes}</span>
-            </li>
-          </ul>
-        </div>
+          <Stats>
+            {/* <StatsItem $color="red"> */}
+            <StatsItem $color="red">
+              <span className="label">Followers</span>
+              <Quantity>{stats.followers}</Quantity>
+            </StatsItem>
+            <StatsItem>
+              <span className="label">Views</span>
+              <Quantity>{stats.views}</Quantity>
+            </StatsItem>
+            <StatsItem>
+              <span className="label">Likes</span>
+              <Quantity>{stats.likes}</Quantity>
+            </StatsItem>
+          </Stats>
+        </ProfileCard>
       </div>
     </section>
   );

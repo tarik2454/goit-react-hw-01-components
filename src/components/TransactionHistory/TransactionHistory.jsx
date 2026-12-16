@@ -1,20 +1,27 @@
 import PropTypes from 'prop-types';
-import style from './TransactionHistory.module.scss';
+
+import {
+  TransactionHistoryWrapper,
+  TransactionHeader,
+  TransactionData,
+  StyledTh,
+  StyledTd,
+} from './TransactionHistory.styled';
 
 export const TransactionHistory = ({ transactions }) => {
   return (
     <section className="section">
       <div className="container">
-        <table className={style.transactionHistory}>
-          <thead className={style.transactionHeader}>
+        <TransactionHistoryWrapper>
+          <TransactionHeader>
             <tr>
-              <th>Type</th>
-              <th>Amount</th>
-              <th>Currency</th>
+              <StyledTh>Type</StyledTh>
+              <StyledTh>Amount</StyledTh>
+              <StyledTh>Currency</StyledTh>
             </tr>
-          </thead>
+          </TransactionHeader>
 
-          <tbody className={style.transactionData}>
+          <TransactionData>
             {transactions.map((transaction, index) => {
               const { id, type, amount, currency } = transaction;
 
@@ -25,14 +32,14 @@ export const TransactionHistory = ({ transactions }) => {
 
               return (
                 <tr key={id} style={rowStyle}>
-                  <td>{type}</td>
-                  <td>{amount}</td>
-                  <td>{currency}</td>
+                  <StyledTd>{type}</StyledTd>
+                  <StyledTd>{amount}</StyledTd>
+                  <StyledTd>{currency}</StyledTd>
                 </tr>
               );
             })}
-          </tbody>
-        </table>
+          </TransactionData>
+        </TransactionHistoryWrapper>
       </div>
     </section>
   );

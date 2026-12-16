@@ -1,7 +1,8 @@
 import PropTypes from 'prop-types';
-// import clsx from 'clsx';
-import style from './Statistics.module.scss';
-import { getRandomHexColor } from '../../services/getRandomHexColor';
+
+import { StatisticsWrapper, StatList, Item, Title } from './Statistics.styled';
+
+import { getRandomHexColor } from '../../utills/getRandomHexColor';
 
 export const Statistics = props => {
   const { title, stats } = props;
@@ -9,33 +10,22 @@ export const Statistics = props => {
   return (
     <section className="section statistics">
       <div className="container">
-        <div className={style.statisticsWrapper}>
-          {title ? <h2 className={style.title}>{title}</h2> : null}
+        <StatisticsWrapper>
+          {title ? <Title>{title}</Title> : null}
 
-          <ul className={style.statList}>
+          <StatList>
             {stats.map(item => {
               const { id, label, percentage } = item;
 
               return (
-                <li
-                  key={id}
-                  className={style.item}
-                  style={{ backgroundColor: getRandomHexColor() }}
-                >
-                  <span
-                    className={style.label}
-                    // className={clsx(style.label, style.success, {
-                    //   [style.test]: true,
-                    // })}
-                  >
-                    {label}
-                  </span>
+                <Item key={id} style={{ backgroundColor: getRandomHexColor() }}>
+                  <span className="label">{label}</span>
                   <span className="percentage">{percentage}%</span>
-                </li>
+                </Item>
               );
             })}
-          </ul>
-        </div>
+          </StatList>
+        </StatisticsWrapper>
       </div>
     </section>
   );
