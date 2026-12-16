@@ -1,13 +1,10 @@
 {
   "files": {
-    "main.css": "/goit-react-hw-01-components/static/css/main.6405eb68.css",
-    "main.js": "/goit-react-hw-01-components/static/js/main.d875857d.js",
+    "main.js": "/goit-react-hw-01-components/static/js/main.782ebb70.js",
     "index.html": "/goit-react-hw-01-components/index.html",
-    "main.6405eb68.css.map": "/goit-react-hw-01-components/static/css/main.6405eb68.css.map",
-    "main.d875857d.js.map": "/goit-react-hw-01-components/static/js/main.d875857d.js.map"
+    "main.782ebb70.js.map": "/goit-react-hw-01-components/static/js/main.782ebb70.js.map"
   },
   "entrypoints": [
-    "static/css/main.6405eb68.css",
-    "static/js/main.d875857d.js"
+    "static/js/main.782ebb70.js"
   ]
 }
